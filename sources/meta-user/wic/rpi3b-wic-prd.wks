@@ -1,0 +1,3 @@
+part /boot --source bootimg-partition --ondisk mmcblk0 --fstype=vfat --label boot --active --align 4096	--fixed-size 128M
+part / --source rootfs --ondisk mmcblk0 --fstype=erofs --fixed-size 2048M
+part /var --source empty --ondisk mmcblk0 --fstype=ext4 --label var --align 4096 --fixed-size 256M 

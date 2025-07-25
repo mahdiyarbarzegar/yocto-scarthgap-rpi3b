@@ -1,0 +1,108 @@
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/interrupt-controller/irq.h>
+
+/ {
+	fragment@0 {
+		target = <&i2c1>;
+		__overlay__ {
+            		#address-cells = <1>;
+            		#size-cells = <0>;
+
+			status = "okay";
+
+			adc101c@55 {
+				compatible = "ti,adc101c";
+				reg = <0x55>;
+			};
+
+			sht3x@44 {
+				compatible = "sht3x";
+				reg = <0x44>;
+				status = "okay";
+			};
+
+			gpioexp: gpioexp@20 {
+				compatible = "microchip,mcp23017";
+				gpio-controller;
+                		#gpio-cells = <2>;
+				reg = <0x20>;
+
+				ngpios = <16>;
+				gpio-reserved-ranges = <2 1>, <7 1>, <10 6>;
+
+				interrupt-parent = <&gpio>;
+				interrupts = <5 IRQ_TYPE_LEVEL_LOW>;
+				interrupt-controller;
+                		#interrupt-cells = <2>;
+			};
+		};
+	};
+
+	fragment@1 {
+		target = <&gpio>;
+		__overlay__ {
+			pinctrl-names = "default";
+			pinctrl-0 = <&pwm0_pin &pwm1_pin>;
+
+			pwm0_pin: pwm0_pin {
+				brcm,pins = <12>;
+				brcm,function = <4>;
+			};
+			
+			pwm1_pin: pwm1_pin {
+				brcm,pins = <13>;
+				brcm,function = <4>;
+			};
+		};
+	};
+
+	fragment@2 {
+		target = <&pwm>;
+		__overlay__{
+			status = "okay";
+		};
+	};
+
+	fragment@3 {
+		target = <&leds>;
+		__overlay__ {
+			led-blink {
+                        	label = "blink";
+                        	gpios = <&gpio 21 GPIO_ACTIVE_HIGH>;
+                        	default-state = "on";
+                        	linux,default-trigger = "heartbeat";
+                	};
+
+                	led-1 {
+                        	label = "led1";
+                        	gpios = <&gpioexp 3 GPIO_ACTIVE_HIGH>;
+                        	default-state = "off";
+                        	linux,default-trigger = "none";
+                	};
+
+                	led-2 {
+                        	label = "led2";
+                        	gpios = <&gpioexp 4 GPIO_ACTIVE_HIGH>;
+                        	default-state = "off";
+                        	linux,default-trigger = "none";
+                	};
+
+                	led-3 {
+                        	label = "led3";
+                        	gpios = <&gpioexp 5 GPIO_ACTIVE_HIGH>;
+                        	default-state = "off";
+                        	linux,default-trigger = "none";
+                	};
+
+                	led-4 {
+                        	label = "led4";
+                        	gpios = <&gpioexp 6 GPIO_ACTIVE_HIGH>;
+                        	default-state = "off";
+                        	linux,default-trigger = "none";
+                	};
+		};
+	};
+};
