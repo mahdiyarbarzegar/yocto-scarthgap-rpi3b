@@ -5,12 +5,12 @@ setenv gatewayip @@USER_UBOOT_GATEWAYIP@@
 fdt addr ${fdt_addr} && fdt get value bootargs /chosen bootargs;
 
 setenv boot_emmc \
-"setenv bootargs ${bootargs} root=/dev/mmcblk0p2 rootfstype=ext4 rootwait;" \
+"setenv bootargs \"${bootargs} root=/dev/mmcblk0p2 rootfstype=ext4 rootwait\";" \
 "fatload mmc 0:1 ${kernel_addr_r} @@KERNEL_IMAGETYPE@@;" \
 "@@KERNEL_BOOTCMD@@ ${kernel_addr_r} - ${fdt_addr}"
 
 setenv boot_nfs \
-"setenv bootargs ${bootargs} root=/dev/nfs nfsroot=${serverip}:@@USER_UBOOT_NFSROOT@@,nfsvers=3,tcp ip=${ipaddr}:${serverip}:${gatewayip};" \
+"setenv bootargs \"${bootargs} root=/dev/nfs nfsroot=${serverip}:@@USER_UBOOT_NFSROOT@@,nfsvers=3,tcp ip=${ipaddr}:${serverip}:${gatewayip}\";" \
 "tftpboot ${kernel_addr_r} @@USER_UBOOT_TFTP_KERNEL_PATH@@/@@KERNEL_IMAGETYPE@@;" \
 "@@KERNEL_BOOTCMD@@ ${kernel_addr_r} - ${fdt_addr}"
 
