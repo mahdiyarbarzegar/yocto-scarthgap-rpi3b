@@ -1,10 +1,10 @@
-SUMMARY = "Raspberrypi development image"
+DESCRIPTION = "Raspberrypi development image"
+LICENSE = "MIT"
+
+# Inherit core-image class for basic image generation
+inherit core-image
 
 WKS_FILE = "rpi3b-wic-dev.wks"
-
-require recipes-core/images/core-image-minimal.bb
-
-#IMAGE_INSTALL:append = " fit-image"
 
 # Install Standard Libraries
 IMAGE_INSTALL:append = " libstdc++ mtd-utils"

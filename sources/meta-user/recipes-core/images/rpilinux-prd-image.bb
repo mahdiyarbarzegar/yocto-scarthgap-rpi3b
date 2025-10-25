@@ -1,8 +1,10 @@
-SUMMARY = "Raspberrypi production image"
+DESCRIPTION = "Raspberrypi production image"
+LICENSE = "MIT"
+
+# Inherit core-image class for basic image generation
+inherit core-image
 
 WKS_FILE = "rpi3b-wic-prd.wks"
-
-require recipes-core/images/core-image-minimal.bb
 
 # Install Standard Libraries
 IMAGE_INSTALL:append = " libstdc++ mtd-utils"
