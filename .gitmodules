@@ -10,3 +10,6 @@
 	path = sources/meta-raspberrypi
 	url = https://git.yoctoproject.org/meta-raspberrypi
 	branch = scarthgap
+[submodule "sources/meta-user/recipes-module"]
+	path = sources/meta-user/recipes-module
+	url = git@github.com:mahdiyarbarzegar/linux-device-driver.git
