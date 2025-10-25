@@ -1,8 +1,4 @@
 build/
-!build/conf/bblayers.conf
-!build/conf/local.conf
-!build/conf/conf-notes.txt
-!build/conf/conf-summary.txt
-!build/conf/templateconf.cfg
+!build/conf/
 
 .idea
