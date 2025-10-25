@@ -1,4 +1,5 @@
-build/
+build/*
 !build/conf/
+!build/conf/**
 
 .idea
